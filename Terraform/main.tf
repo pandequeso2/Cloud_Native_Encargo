@@ -205,8 +205,8 @@ resource "aws_instance" "backend" {
               sudo docker pull rabbitmq:4.2-management || true
 
               # Arranque escalonado para evitar saturacion de CPU en el primer boot
-              sudo docker compose -f docker-compose.prod.yml up -d eureka-server zookeeper kafka rabbitmq-1 rabbitmq-2
-              sleep 15
+              sudo docker compose -f docker-compose.prod.yml up -d eureka-server zookeeper kafka-1 kafka-2 kafka-3 rabbitmq-1 rabbitmq-2
+              sleep 20
               sudo docker compose -f docker-compose.prod.yml up -d
               EOT
               chmod +x /home/ubuntu/app/start.sh

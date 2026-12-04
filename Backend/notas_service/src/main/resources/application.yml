@@ -24,11 +24,14 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka-1:9092,kafka-2:9093,kafka-3:9094}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
       properties:
+        enable.idempotence: true
         spring.json.add.type.headers: false
 
 eureka:
@@ -61,5 +64,7 @@ springdoc:
 
 app:
   kafka:
+    topic-partitions: 3
+    topic-replication-factor: 3
     topics:
       grades-input: academic-grades-input
