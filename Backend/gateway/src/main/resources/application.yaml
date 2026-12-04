@@ -1,0 +1,144 @@
+  server:
+    port: 8095
+
+  spring:
+    application:
+      name: gateway
+    cloud:
+      gateway:
+        globalcors:
+          cors-configurations:
+            '[/**]':
+              allowedOriginPatterns:
+                - "*"
+              allowedMethods:
+                - "GET"
+                - "POST"
+                - "PUT"
+                - "DELETE"
+                - "OPTIONS"
+                - "PATCH"
+              allowedHeaders:
+                - "*"
+              allowCredentials: true
+        routes:
+          - id: notas
+            uri: http://${NOTAS_HOST:localhost}:8083
+            predicates:
+              - Path=/api/v1/notas/**
+
+          - id: ponderaciones
+            uri: http://${NOTAS_HOST:localhost}:8083
+            predicates:
+              - Path=/api/v1/ponderaciones/**
+
+          - id: asignaturas
+            uri: http://${ASIGNATURAS_HOST:localhost}:8084
+            predicates:
+              - Path=/api/v1/asignaturas/**
+
+          - id: unidades
+            uri: http://${ASIGNATURAS_HOST:localhost}:8084
+            predicates:
+              - Path=/api/v1/unidades/**
+
+          - id: profesores
+            uri: http://${PROFESORES_HOST:localhost}:8085
+            predicates:
+              - Path=/api/v1/profesores/**
+
+          - id: grupos
+            uri: http://${GRUPOS_HOST:localhost}:8086
+            predicates:
+              - Path=/api/v1/grupos/**
+
+          - id: integrantes
+            uri: http://${INTEGRANTES_HOST:localhost}:8087
+            predicates:
+              - Path=/api/v1/integrantes/**
+
+          - id: roles
+            uri: http://${ROLES_HOST:localhost}:8088
+            predicates:
+              - Path=/api/v1/roles/**
+
+          - id: secciones
+            uri: http://${SECCIONES_HOST:localhost}:8089
+            predicates:
+              - Path=/api/v1/secciones/**
+
+          - id: trabajos
+            uri: http://${TRABAJOS_HOST:localhost}:8090
+            predicates:
+              - Path=/api/v1/trabajos/**
+
+          - id: entregas
+            uri: http://${ENTREGAS_HOST:localhost}:8091
+            predicates:
+              - Path=/api/v1/entregas/**
+
+          - id: comentarios
+            uri: http://${COMENTARIOS_HOST:localhost}:8092
+            predicates:
+              - Path=/api/v1/comentarios/**
+
+          - id: rabbitmq
+            uri: http://${RABBITMQ_SERVICE_HOST:localhost}:8093
+            predicates:
+              - Path=/api/v1/rabbitmq/**
+
+          - id: kafka
+            uri: http://${KAFKA_SERVICE_HOST:localhost}:8094
+            predicates:
+              - Path=/api/v1/kafka/**
+
+  # Configuración del IDaaS (Microsoft Entra ID)
+  security:
+    entra-id:
+      tenant-id: ${ENTRA_TENANT_ID}
+      issuer-uri: https://sts.windows.net/${ENTRA_TENANT_ID}/
+      audience: ${ENTRA_AUDIENCE}
+      roles-por-correo:
+        ben.arayag@duocuc.cl: Admin
+        vi.garridod@duocuc.cl: Profesor
+        mat.mirandag@duocuc.cl: Estudiante
+
+  eureka:
+    client:
+      service-url:
+        defaultZone: http://${EUREKA_HOST:localhost}:8761/eureka/
+    instance:
+      prefer-ip-address: true
+
+  springdoc:
+    swagger-ui:
+      path: /swagger-ui.html
+      urls:
+        - name: notas
+          url: /api/v1/notas/v3/api-docs/notas
+        - name: ponderaciones
+          url: /api/v1/notas/v3/api-docs/ponderaciones
+        - name: asignaturas
+          url: /api/v1/asignaturas/v3/api-docs/asignaturas
+        - name: unidades
+          url: /api/v1/asignaturas/v3/api-docs/unidades
+        - name: profesores
+          url: /api/v1/profesores/v3/api-docs
+        - name: grupos
+          url: /api/v1/grupos/v3/api-docs
+        - name: integrantes
+          url: /api/v1/integrantes/v3/api-docs
+        - name: roles
+          url: /api/v1/roles/v3/api-docs
+        - name: secciones
+          url: /api/v1/secciones/v3/api-docs
+        - name: trabajos
+          url: /api/v1/trabajos/v3/api-docs
+        - name: entregas
+          url: /api/v1/entregas/v3/api-docs
+        - name: comentarios
+          url: /api/v1/comentarios/v3/api-docs
+        - name: rabbitmq
+          url: /api/v1/rabbitmq/v3/api-docs
+        - name: kafka
+          url: /api/v1/kafka/v3/api-docs

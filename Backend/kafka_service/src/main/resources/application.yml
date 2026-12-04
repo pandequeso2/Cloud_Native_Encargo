@@ -1,0 +1,55 @@
+server:
+  port: 8094
+
+spring:
+  application:
+    name: kafka-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka-1:9092,kafka-2:9093,kafka-3:9094}
+    streams:
+      application-id: academic-pipeline-app
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka-1:9092,kafka-2:9093,kafka-3:9094}
+      auto-startup: true
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        commit.interval.ms: 1000
+        replication.factor: 3
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+    consumer:
+      group-id: academic-pipeline-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_HOST:localhost}:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+app:
+  kafka:
+    topic-partitions: 3
+    topic-replication-factor: 3
+    topics:
+      grades-input: academic-grades-input
+      alerts-output: academic-alerts-output
+
+springdoc:
+  api-docs:
+    path: /api/v1/kafka/v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    cl.duoc.kafka_service: DEBUG
+    org.apache.kafka.streams: INFO
+
